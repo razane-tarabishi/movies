@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+body.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}
+
+body.dark-mode .navbar {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .navbar-search input {
+  background-color: #333;
+  color: #eee;
+  border: 1px solid #555;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #2a2a2a;
+  color: #eee;
+}
+
+body.dark-mode .dropdown-menu li:hover {
+  background-color: #444;
+}
+
+body.dark-mode .movie-icon:hover {
+  color: #ccc;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+  color: #bbb;
+}
+
+

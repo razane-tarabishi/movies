@@ -1,0 +1,27 @@
+<div class="account-container">
+  <h2>My Account</h2>
+
+  <div class="account-card" *ngIf="user">
+    <div class="avatar-wrapper">
+
+    <img *ngIf="user.avatar" [src]="user.avatar" alt="Avatar" class="img-thumbnail mb-3">
+
+    <label for="avatarInput" class="change-avatar-icon">
+    <i class="fas fa-plus"></i>
+   </label>
+    <input type="file" id="avatarInput" (change)="onAvatarChange($event)" hidden>
+  
+   </div>
+
+    <p><strong>First Name:</strong> {{ user.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ user.lastName }}</p>
+    <p><strong>Birthday:</strong> {{ user.birthday }} <strong>/Age:</strong>{{age}}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  </div>
+
+
+  <div *ngIf="!user">
+    <p>No user data found.</p>
+  </div>
+</div>
+

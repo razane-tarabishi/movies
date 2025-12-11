@@ -1,0 +1,102 @@
+<div class="movies-container-wrapper">
+  <div class="gemini-icon-global" (click)="openChat()">
+    <i class="fas fa-robot"></i>
+  </div>
+
+  <div *ngIf="showMovies" class="movies-container">
+    <div *ngFor="let movie of pagedMovies" class="movie-card" (click)="viewMovie(movie.id)">
+      <div class="movie-inner">
+        <div class="movie-front">
+          <img [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path" alt="{{ movie.title }}">
+        </div>
+        <div class="movie-back">
+          <h3>{{ movie.title }}</h3>
+          <p>{{ movie.vote_average }}</p>
+          <p>{{ movie.overview | slice:0:100 }}...</p>
+      <button class="watched-btn" (click)="addToWatched(movie); $event.stopPropagation()">
+        Add to Watched
+      </button>
+        </div>
+      </div>
+
+       
+<div class="rating" (click)="$event.stopPropagation()">
+  <ng-container *ngFor="let star of [1,2,3,4,5]">
+    <i 
+       class="fas" 
+      [ngClass]="movie.userRating >= star ? 'fas fa-star' : 'far fa-star'"
+      (click)="rateMovie(movie, star)">
+    </i>
+  </ng-container>
+</div>
+
+
+
+
+    </div>
+  </div>
+
+
+<!-- Pagination -->
+<div class="pagination-wrapper">
+  
+  <div class="pagination" *ngIf="totalPages >= 1">
+  <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1 || showAll">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+
+  <button *ngFor="let page of [].constructor(totalPages); let i = index"
+          (click)="goToPage(i+1)"
+          [class.active]="currentPage === (i+1)"
+          class="page-btn">
+    {{ i+1 }}
+  </button>
+
+  <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages || showAll">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+</div>
+
+<!-- Dropdown for page size -->
+<div class="page-size-dropdown">
+  <label for="pageSizeSelect">Movies per page:</label>
+  <select id="pageSizeSelect" (change)="setPageSize($event)">
+    <option value="10">10</option>
+    <option value="15">15</option>
+    <option value="-1">All</option>
+  </select>
+</div>
+
+</div>
+
+<!-- Chat widget -->
+<div class="chat-widget" *ngIf="isOpen" #chatBody>
+  <div class="widget-header">
+    <h4>Gemini AI</h4>
+    <div class="header-buttons">
+      <button class="delete-chat-btn" (click)="clearChat()">
+        <i class="fas fa-trash"></i>
+      </button>
+      <button class="close-btn" (click)="close()">X</button>
+    </div>
+  </div>
+
+  <div class="widget-body">
+    <div *ngFor="let msg of messages"
+         [ngClass]="{'user-message': msg.sender === 'user', 'ai-message': msg.sender === 'ai'}"
+         class="message-bubble">
+      <p>{{ msg.text }}</p>
+    </div>
+  </div>
+
+  <div class="widget-footer">
+    <input class="message-input" [(ngModel)]="userInput" placeholder="Type a message..." (keyup.enter)="send()" />
+    <button class="send-btn" (click)="send()">Send</button>
+  </div>
+</div>
+
+
+
+ <div class="toast" *ngIf="toastMessage" [ngClass]="toastType">
+  {{ toastMessage }}
+</div>

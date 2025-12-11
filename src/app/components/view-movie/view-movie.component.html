@@ -1,0 +1,31 @@
+<div *ngIf="loading" class="loading-container">
+  <div class="spinner"></div>
+</div>
+
+<div *ngIf="!loading && movie" class="view-movie-container">
+  <div class="movie-card">
+     <div class="image-container">
+      <div class="back-icon" (click)="goBack()">
+        <i class="fas fa-arrow-left"></i>
+      </div>
+
+    <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" alt="{{ movie.title }}">
+    
+  
+     <div class="play-icon" (click)="openMovieVideo()">
+      <i class="fas fa-play"></i>
+     </div>
+  </div>
+
+    <h2 class="movie-title">{{ movie.title }}</h2>
+  </div>
+
+  <p><strong>Rating:</strong> {{ movie.vote_average }}</p>
+  <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+  <p class="overview"><strong>Overview:</strong> {{ movie.overview }}</p>
+  <p><strong>Genres:</strong> {{ genreNames }}</p>
+</div>
+
+
+
+

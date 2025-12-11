@@ -1,0 +1,55 @@
+<!--<div class="sidebar" [class.closed]="!isOpen">
+  <ul class="menu-top">
+   <li (click)="goToDashboard()">
+     <i class="fas fa-tachometer-alt"></i>
+     <span *ngIf="isOpen">Dashboard</span>
+    </li>
+    <li (click)="goToHome()">
+      <i class="fas fa-home"></i>
+      <span *ngIf="isOpen">Home</span>
+    </li>
+    <li>
+      <i class="fas fa-user"></i>
+      <span *ngIf="isOpen">Profile</span>
+    </li>
+    <li>
+      <i class="fas fa-cog"></i>
+      <span *ngIf="isOpen">Settings</span>
+    </li>
+  </ul>
+    <ul class="menu-bottom">
+    <li>
+      <i class="fas fa-cog"></i>
+      <span *ngIf="isOpen">Settings</span>
+    </li>
+  </ul>
+</div>-->
+
+<div class="sidebar" [class.closed]="!isOpen">
+  <ul>
+    <li (click)="goToDashboard()">
+      <i class="fas fa-tachometer-alt"></i>
+      <span *ngIf="isOpen">Dashboard</span>
+    </li>
+    <li (click)="goToHome()">
+      <i class="fas fa-home"></i>
+      <span *ngIf="isOpen">Home</span>
+    </li>
+    <li>
+      <i class="fas fa-user"></i>
+      <span *ngIf="isOpen">Profile</span>
+    </li>
+  </ul>
+
+  <ul class="settings">
+    <li>
+      <i class="fas fa-cog"></i>
+      <span *ngIf="isOpen">Settings</span>
+    </li>
+  </ul>
+</div>
+
+
+
+
+

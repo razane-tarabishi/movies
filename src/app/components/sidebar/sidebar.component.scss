@@ -1,0 +1,84 @@
+/*
+.sidebar {
+  width: 200px;
+  background: #428bd4;
+  color: white;
+  min-height: 100vh; 
+  transition: width 0.3s;
+
+  &.closed {
+    width: 60px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+
+      i {
+        margin-right: 10px;
+      }
+
+      span {
+        transition: opacity 0.3s;
+      }
+    }
+  }
+}*/
+
+
+.sidebar {
+  width: 200px;
+  background: #428bd4;
+  color: white;
+  min-height: 100vh;
+  transition: width 0.3s;
+
+  &.closed {
+    width: 60px;
+
+    ul li span {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    ul li i {
+      margin-right: 0;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      i {
+        margin-right: 10px;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    &.settings {
+      margin-top: 24rem; // 👈 بعد ثابت تحت العناصر
+      border-top: 1px solid rgba(255,255,255,0.3); // فاصل شكلي (اختياري)
+    }
+  }
+}
+

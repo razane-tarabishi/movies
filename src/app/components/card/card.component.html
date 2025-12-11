@@ -1,0 +1,14 @@
+
+<div class="dashboard-container">
+  <div class="cards-container">
+    <div class="card" *ngFor="let card of cards">
+      <div class="card-icon">
+        <i class="{{ card.icon }}"></i>
+      </div>
+      <div class="card-content">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.value }}</p>
+      </div>
+    </div>
+  </div>
+</div>

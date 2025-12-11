@@ -1,0 +1,85 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>
+      <i class="fas" [ngClass]="isLoginMode ? 'fa-sign-in-alt' : 'fa-user-plus'"></i>
+      {{ isLoginMode ? 'Login' : 'Register' }}
+    </h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <!-- First Name & Last Name for Register -->
+      <div class="input-container mb-3" *ngIf="!isLoginMode">
+        <input name="firstName" type="text" [(ngModel)]="firstName" placeholder="First Name" required class="form-control"/>
+      </div>
+
+      <div class="input-container mb-3" *ngIf="!isLoginMode">
+        <input name="lastName" type="text" [(ngModel)]="lastName" placeholder="Last Name" required class="form-control"/>
+      </div>
+      
+      <div class="input-container mb-3" *ngIf="!isLoginMode">
+        <input name="birthday" type="date" [(ngModel)]="birthday" placeholder="Birthday" required class="form-control"/>
+      </div>
+
+      <div class="input-container mb-3">
+        <input name="email" type="email" [(ngModel)]="email" placeholder="Email" required class="form-control"/>
+      </div>
+
+      <!-- Avatar upload -->
+<div class="input-container mb-3" *ngIf="!isLoginMode">
+  <input type="file" id="avatar" (change)="onFileSelected($event)" accept="image/*" class="form-control"/>
+  <div *ngIf="avatarPreview" class="mt-2">
+    <img [src]="avatarPreview" alt="Avatar Preview" class="img-thumbnail" width="80">
+  </div>
+</div>
+
+
+    <div class="input-container mb-3 position-relative">
+        <input 
+          [type]="showPassword ? 'text' : 'password'" 
+          name="password" 
+          [(ngModel)]="password" 
+          placeholder="Password" 
+          required
+         class="form-control pe-5 no-edge"
+        />
+   <i class="fas password-toggle-icon"
+     [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" 
+     (click)="togglePassword()"></i>
+      </div>
+       
+      <div class="input-container mb-3 position-relative" *ngIf="!isLoginMode">
+        <input 
+          [type]="showConfirmPassword ? 'text' : 'password'" 
+          name="confirmPassword" 
+          [(ngModel)]="confirmPassword" 
+          placeholder="Confirm Password" 
+          required
+          class="form-control pe-5 no-edge"
+        />
+      <i class="fas password-toggle-icon"
+     [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" 
+     (click)="togglePassword()"></i>
+
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mb-2">
+        {{ isLoginMode ? 'Login' : 'Register' }}
+      </button>
+    </form>
+
+    <div class="text-center">
+      <a href="#" (click)="toggleMode()">
+        Switch to {{ isLoginMode ? 'Register' : 'Login' }}
+      </a>
+    </div>
+
+    <!--<div class="error text-danger mt-2" *ngIf="errorMsg">{{ errorMsg }}</div>-->
+    <!-- login.component.html -->
+<div class="toast-container" *ngIf="toastMessage">
+  <div class="toast" [ngClass]="toastType">
+    {{ toastMessage }}
+  </div>
+</div>
+
+
+  </div>
+</div>
